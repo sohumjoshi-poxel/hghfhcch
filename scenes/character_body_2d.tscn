@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://6eriq3jija4o" path="res://script/character_body_2d.gd" id="1_g2brh"]
 [ext_resource type="Texture2D" uid="uid://dtfwnvxhb5rnl" path="res://brackeys_platformer_assets/sprites/knight.png" id="2_dn4c7"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6j3l"]
+atlas = ExtResource("2_dn4c7")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_diyyd"]
+atlas = ExtResource("2_dn4c7")
+region = Rect2(0, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uduk5"]
+atlas = ExtResource("2_dn4c7")
+region = Rect2(64, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyfdd"]
+atlas = ExtResource("2_dn4c7")
+region = Rect2(96, 224, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ij6vw"]
 atlas = ExtResource("2_dn4c7")
 region = Rect2(0, 0, 32, 32)
@@ -95,6 +111,23 @@ region = Rect2(224, 96, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_o6j3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_diyyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uduk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tyfdd")
+}],
+"loop": false,
+"name": &"die",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ij6vw")
 }, {
 "duration": 1.0,
@@ -185,9 +218,10 @@ script = ExtResource("1_g2brh")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=74835477]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_lhvu3")
-animation = &"rump"
+animation = &"die"
 autoplay = "idol"
-frame_progress = 0.08013523
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313129075]
 position = Vector2(0, 3)
